@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'f43basl8-6nqu7l3w',rel: '0.0.1', spa: true, uid: '', plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>作业管理系统</title>
@@ -613,6 +617,234 @@
             text-align: center;
             font-weight: 450;
             color: #444;
+        }
+
+        /* ===== 双栏展示模式 ===== */
+        #showcase-list.dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 16px;
+            row-gap: 10px;
+            align-items: stretch;
+        }
+        #showcase-list.dual-grid .hw-bubble {
+            margin-bottom: 0;
+            padding: 10px 14px 10px 16px;
+            gap: 4px;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 0;
+        }
+        /* 内容两行截断，保证卡片高度一致 */
+        #showcase-list.dual-grid .hw-content {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #showcase-list.dual-grid .hw-subject {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.9em;
+        }
+        /* 双栏下隐藏所有辅助信息，仅保留内容 + 科目 */
+        #showcase-list.dual-grid .hw-meta,
+        #showcase-list.dual-grid .hw-note,
+        #showcase-list.dual-grid .hw-owner,
+        #showcase-list.dual-grid .hw-badge-announce {
+            display: none !important;
+        }
+        /* 中心分隔线：浅灰细线贯穿上下 */
+        #showcase-list-wrap.dual-wrap::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 50%;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.08);
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* 布局切换按钮高亮（跟随主题色联动） */
+        #showcase-controls button.layout-dual {
+            background: rgba(var(--theme-rgb), 0.14);
+            border-color: rgba(var(--theme-rgb), 0.35);
+            color: var(--theme);
+        }
+        /* 全屏模式下双栏卡片保持紧凑内边距 */
+        #app.fullscreen #showcase-list.dual-grid .hw-bubble {
+            padding: 10px 14px 10px 16px;
+        }
+        /* 小屏幕静默回退单栏（CSS 兜底） */
+        @media (max-width: 600px) {
+            #showcase-list.dual-grid {
+                grid-template-columns: 1fr;
+            }
+            #showcase-list-wrap.dual-wrap::after {
+                display: none;
+            }
+        }
+
+        /* ===== 宣传演示模式（Tour） ===== */
+        #tour-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 20px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.07);
+        }
+        #tour-bar.active {
+            display: flex;
+        }
+        #tour-progress-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        #tour-progress {
+            height: 100%;
+            width: 0%;
+            background: var(--theme);
+            transition: width 0.18s linear;
+        }
+        #tour-badge {
+            flex: 0 0 auto;
+            font-size: 12.5px;
+            color: var(--theme);
+            background: rgba(var(--theme-rgb), 0.12);
+            border: 1px solid rgba(var(--theme-rgb), 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            white-space: nowrap;
+            max-width: 230px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #tour-text {
+            flex: 1;
+            text-align: center;
+            font-size: 15.5px;
+            color: #333;
+            letter-spacing: 0.4px;
+            line-height: 1.4;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            min-width: 0;
+        }
+        #tour-text.fade {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        #tour-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+        #tour-controls button {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #555;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+        }
+        #tour-controls button:hover {
+            background: rgba(var(--theme-rgb), 0.16);
+            color: var(--theme);
+        }
+        #tour-controls button:active {
+            transform: scale(0.94);
+        }
+        #tour-bar.pure #tour-controls,
+        #tour-bar.pure #tour-badge {
+            display: none;
+        }
+        /* 聚光灯高亮框 */
+        #tour-spotlight {
+            position: fixed;
+            z-index: 1100;
+            border: 2px solid var(--theme);
+            border-radius: 14px;
+            box-shadow: 0 0 0 5px rgba(var(--theme-rgb), 0.15), 0 0 26px rgba(var(--theme-rgb), 0.4);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease,
+                left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #tour-spotlight.on {
+            opacity: 1;
+        }
+        /* 开场/结尾品牌幕 */
+        #tour-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 1150;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: rgba(240, 244, 248, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            text-align: center;
+            padding: 20px;
+        }
+        #tour-intro.active {
+            display: flex;
+            animation: fadePage 0.5s ease;
+        }
+        #tour-intro h1 {
+            font-size: 42px;
+            font-weight: 600;
+            color: #2b2b2b;
+            letter-spacing: 3px;
+        }
+        #tour-intro p {
+            font-size: 16px;
+            color: #8a8f94;
+            letter-spacing: 6px;
+        }
+        /* 演示模式下的布局补偿（给底部解说栏让位） */
+        body.touring .page {
+            padding-bottom: 150px;
+        }
+        body.touring #app.fullscreen #showcase-controls {
+            bottom: 66px;
+        }
+        @media (max-width: 700px) {
+            #tour-text {
+                font-size: 13.5px;
+            }
+            #tour-badge {
+                display: none;
+            }
         }
 
         /* ===== Floating Clock ===== */
@@ -1500,6 +1732,9 @@
                         <span class="ival-label" id="sc-interval-label">5s</span>
                         <button id="sc-interval-inc" title="增大间隔">+</button>
                     </div>
+                    <div class="ctrl-group">
+                        <button id="sc-layout" title="切换为双栏（高密度）">☰</button>
+                    </div>
                     <div class="dots" id="sc-dots"></div>
                 </div>
             </div>
@@ -1584,7 +1819,7 @@
                     </div>
 
                     <!-- 数据导入导出 -->
-                    <div class="settings-card glass glass-shine">
+                    <div class="settings-card glass glass-shine" id="export-card">
                         <div class="card-title">💾 数据导入/导出</div>
                         <div class="card-desc">灵活管理作业数据：导出可筛选，导入可合并。</div>
                         <div style="margin-top:6px;font-size:13px;color:#888;font-weight:450;">📤 导出</div>
@@ -1635,6 +1870,25 @@
                         <div class="card-desc" style="margin-top:8px;">快速生成示例数据用于测试</div>
                     </div>
 
+                    <!-- 宣传演示 -->
+                    <div class="settings-card glass glass-shine">
+                        <div class="card-title">🎬 宣传演示</div>
+                        <div class="card-desc">按剧本自动演示全部功能，解说字幕与画面同步显示在底部导航栏，可直接录屏制作宣传动图/视频。演示结束后数据自动还原，不影响真实数据。</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px;">
+                            <select id="tour-speed-select" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.4);font-size:14px;">
+                                <option value="1">1 倍速</option>
+                                <option value="1.5">1.5 倍速</option>
+                                <option value="2">2 倍速</option>
+                                <option value="0.5">0.5 倍慢速</option>
+                            </select>
+                            <button id="tour-start" style="padding:7px 22px;border-radius:10px;background:var(--theme);color:#fff;font-size:14px;transition:opacity 0.2s;">▶ 开始演示</button>
+                        </div>
+                        <div class="card-desc" style="margin-top:8px;font-size:12px;color:#bbb;line-height:1.7;">
+                            快捷键：空格 播放/暂停 · ← → 切幕 · H 纯净模式 · Esc 退出<br>
+                            纯净模式隐藏全部控制按钮，只保留字幕与进度条，录屏画面更干净
+                        </div>
+                    </div>
+
                     <!-- Logout -->
                     <div class="settings-card glass glass-shine">
                         <div class="card-title">🚪 账户</div>
@@ -1648,6 +1902,26 @@
     <!-- ===== FLOATING CLOCK ===== -->
     <div id="float-clock" class="glass">
         <span id="clock-display">--:--:--</span>
+    </div>
+
+    <!-- ===== TOUR: 宣传演示 ===== -->
+    <div id="tour-spotlight"></div>
+    <div id="tour-intro">
+        <h1 id="tour-intro-title"></h1>
+        <p id="tour-intro-sub"></p>
+    </div>
+    <div id="tour-bar">
+        <div id="tour-progress-track"><div id="tour-progress"></div></div>
+        <span id="tour-badge">1 / 14</span>
+        <span id="tour-text"></span>
+        <div id="tour-controls">
+            <button id="tour-prev" title="上一幕">⏮</button>
+            <button id="tour-play" title="播放/暂停（空格）">⏸</button>
+            <button id="tour-next" title="下一幕">⏭</button>
+            <button id="tour-speed" title="倍速切换">1x</button>
+            <button id="tour-pure" title="纯净模式（H）">✦</button>
+            <button id="tour-exit" title="退出演示（Esc）">⏹</button>
+        </div>
     </div>
 
     <script>
@@ -1664,6 +1938,7 @@
             CAROUSEL: 'carousel_settings',
             PARTICLE_DURATION: 'particle_duration',
             SHOWCASE_FONT_SIZE: 'showcase_font_size',
+            SHOWCASE_LAYOUT: 'showcase_layout',
         };
 
         const DEFAULT_ANNOUNCEMENT =
@@ -1806,6 +2081,16 @@
             if (display) display.textContent = size;
         }
 
+        // ---- 双栏布局偏好（布局记忆） ----
+        function getShowcaseLayout() {
+            const v = getData(STORAGE.SHOWCASE_LAYOUT, 'single');
+            return v === 'dual' ? 'dual' : 'single';
+        }
+
+        function setShowcaseLayout(v) {
+            setData(STORAGE.SHOWCASE_LAYOUT, v === 'dual' ? 'dual' : 'single');
+        }
+
         // ============================================================
         //  STATE
         // ============================================================
@@ -1822,6 +2107,9 @@
             itemsPerPage: 3,
             currentPageIdx: 0,
             totalPages: 1,
+            preferredLayout: 'single',
+            layout: 'single',
+            dualRows: 1,
             autoPlay: true,
             autoTimer: null,
             isFullscreen: false,
@@ -1907,6 +2195,7 @@
         const scIntervalLabel = $('sc-interval-label');
         const scIntervalDec = $('sc-interval-dec');
         const scIntervalInc = $('sc-interval-inc');
+        const scLayout = $('sc-layout');
         const exitDevBtn = $('exit-dev-btn');
         const toast = $('import-toast');
 
@@ -2003,6 +2292,8 @@
             const layer = particleLayer;
             layer.classList.add('hide');
             layer.style.pointerEvents = 'none';
+            // 已进入应用（如提前完成授权）则不再弹出免责声明
+            if (app.classList.contains('active')) return;
             disclaimerOverlay.classList.add('active');
         }
 
@@ -2153,6 +2444,7 @@
             applyTheme(state.theme);
             updateIntervalLabel();
             applyShowcaseFontSize(getShowcaseFontSize());
+            state.preferredLayout = getShowcaseLayout();
         }
 
         function saveHomework() {
@@ -2188,23 +2480,43 @@
         function calcItemsPerPage() {
             const wrap = showcaseWrap;
             if (!wrap) return 3;
-            const availH = window.innerHeight - (state.isFullscreen ? 0 : 80) - 60 - 32;
-            const h = Math.max(100, availH);
+            const h = getShowcaseAvailH();
+            const gap = 10;
+
+            // 双栏模式：先算可容纳行数，再 ×2 得每页卡片数
+            if (state.layout === 'dual') {
+                let rowH = 62; // 紧凑卡片默认高度
+                const dualSample = document.querySelector('#showcase-list .hw-bubble');
+                if (dualSample) {
+                    rowH = Math.max(40, dualSample.getBoundingClientRect().height);
+                }
+                const rows = Math.max(1, Math.min(10, Math.floor((h + gap) / (rowH + gap))));
+                state.dualRows = rows;
+                return rows * 2;
+            }
+
             let itemH = 90;
             const sample = document.querySelector('.hw-bubble');
             if (sample) {
                 const rect = sample.getBoundingClientRect();
                 itemH = rect.height + 10;
             }
-            const gap = 10;
             const perPage = Math.max(1, Math.min(5, Math.floor((h + gap) / (itemH + gap))));
             return perPage;
         }
 
         function renderShowcase() {
+            applyLayout();
             const items = getShowcaseItems();
             state.showcaseItems = items;
             const total = items.length;
+
+            // 双栏模式：先解除固定高度，让卡片以自然高度渲染，便于实测行高
+            if (state.layout === 'dual') {
+                showcaseList.style.height = '';
+                showcaseList.style.gridTemplateRows = '';
+            }
+
             const perPage = calcItemsPerPage();
             state.itemsPerPage = Math.max(1, perPage);
             state.totalPages = Math.max(1, Math.ceil(total / state.itemsPerPage));
@@ -2212,6 +2524,8 @@
             if (state.currentPageIdx < 0) state.currentPageIdx = 0;
 
             if (total === 0) {
+                showcaseList.style.height = '';
+                showcaseList.style.gridTemplateRows = '';
                 showcaseList.innerHTML = '';
                 showcaseEmpty.style.display = 'block';
                 scDots.innerHTML = '';
@@ -2220,19 +2534,16 @@
             }
             showcaseEmpty.style.display = 'none';
 
-            const start = state.currentPageIdx * state.itemsPerPage;
-            const end = Math.min(start + state.itemsPerPage, total);
-            const pageItems = items.slice(start, end);
-
-            let html = '';
-            pageItems.forEach(h => {
-                const color = SUBJECT_MAP[h.subject] || '#ccc';
-                const isAnnounce = h.subject === '公告';
-                const overdue = isOverdue(h.deadline);
-                const cd = overdue ? '已截止' : countdownText(h.deadline);
-                const cdClass = overdue ? 'countdown overdue' : 'countdown';
-                const showOwner = h.owner && h.owner !== state.currentUser;
-                html += `
+            const buildPageHtml = (pageItems) => {
+                let html = '';
+                pageItems.forEach(h => {
+                    const color = SUBJECT_MAP[h.subject] || '#ccc';
+                    const isAnnounce = h.subject === '公告';
+                    const overdue = isOverdue(h.deadline);
+                    const cd = overdue ? '已截止' : countdownText(h.deadline);
+                    const cdClass = overdue ? 'countdown overdue' : 'countdown';
+                    const showOwner = h.owner && h.owner !== state.currentUser;
+                    html += `
               <div class="hw-bubble glass glass-shine" style="border-left-color:${color};">
                 ${isAnnounce ? '<span class="hw-badge-announce">📢 公告</span>' : ''}
                 <div class="hw-content">${escHtml(h.content)}</div>
@@ -2245,8 +2556,41 @@
                 ${showOwner ? `<div class="hw-owner">👤 ${escHtml(h.owner)}</div>` : ''}
               </div>
             `;
-            });
-            showcaseList.innerHTML = html;
+                });
+                return html;
+            };
+
+            let start = state.currentPageIdx * state.itemsPerPage;
+            let pageItems = items.slice(start, Math.min(start + state.itemsPerPage, total));
+            showcaseList.innerHTML = buildPageHtml(pageItems);
+
+            // 双栏模式：按实测自然行高自校正分页（取本页最高卡片），防止估算偏差导致裁切或溢出
+            if (state.layout === 'dual') {
+                const gap = 10;
+                let naturalH = 0;
+                showcaseList.querySelectorAll('.hw-bubble').forEach(el => {
+                    naturalH = Math.max(naturalH, el.getBoundingClientRect().height);
+                });
+                if (naturalH > 0) {
+                    const rows = Math.max(1, Math.min(10, Math.floor((getShowcaseAvailH() + gap) / (Math.max(40, naturalH) + gap))));
+                    if (rows !== state.dualRows) {
+                        state.dualRows = rows;
+                        state.itemsPerPage = rows * 2;
+                        state.totalPages = Math.max(1, Math.ceil(total / state.itemsPerPage));
+                        if (state.currentPageIdx >= state.totalPages) state.currentPageIdx = state.totalPages - 1;
+                        start = state.currentPageIdx * state.itemsPerPage;
+                        pageItems = items.slice(start, Math.min(start + state.itemsPerPage, total));
+                        showcaseList.innerHTML = buildPageHtml(pageItems);
+                    }
+                }
+                // 定高 + 均分行：视口内完整显示、无滚动、卡片等高
+                showcaseList.style.height = getShowcaseAvailH() + 'px';
+                showcaseList.style.gridTemplateRows = `repeat(${state.dualRows || 1}, minmax(0, 1fr))`;
+            } else {
+                showcaseList.style.height = '';
+                showcaseList.style.gridTemplateRows = '';
+            }
+
             showcaseList.classList.remove('fade');
 
             let dotsHtml = '';
@@ -2357,6 +2701,501 @@
                 startAutoPlay();
             }
         }
+
+        // ============================================================
+        //  双栏展示模式
+        // ============================================================
+        const DUAL_MIN_WIDTH = 601; // 低于该宽度自动回退单栏
+
+        function getShowcaseAvailH() {
+            const tourBarH = (typeof tour !== 'undefined' && tour.active) ? 64 : 0;
+            return Math.max(100, window.innerHeight - (state.isFullscreen ? 0 : 80) - 60 - 32 - tourBarH);
+        }
+
+        function getEffectiveLayout() {
+            if (state.preferredLayout === 'dual' && window.innerWidth >= DUAL_MIN_WIDTH) return 'dual';
+            return 'single';
+        }
+
+        function applyLayout() {
+            const eff = getEffectiveLayout();
+            state.layout = eff;
+            showcaseList.classList.toggle('dual-grid', eff === 'dual');
+            showcaseWrap.classList.toggle('dual-wrap', eff === 'dual');
+            updateLayoutButton();
+        }
+
+        function updateLayoutButton() {
+            if (!scLayout) return;
+            const eff = state.layout;
+            scLayout.textContent = eff === 'dual' ? '▦' : '☰';
+            scLayout.classList.toggle('layout-dual', eff === 'dual');
+            if (window.innerWidth < DUAL_MIN_WIDTH) {
+                scLayout.title = '小屏设备暂不可用双栏（已自动单栏）';
+            } else {
+                scLayout.title = eff === 'dual' ? '切换为单栏（完整信息）' : '切换为双栏（高密度）';
+            }
+        }
+
+        function toggleLayout() {
+            state.preferredLayout = state.preferredLayout === 'dual' ? 'single' : 'dual';
+            setShowcaseLayout(state.preferredLayout);
+            // 平滑过渡：淡出 → 切换布局 → 重渲染（renderShowcase 会淡入）
+            showcaseList.classList.add('fade');
+            setTimeout(() => {
+                state.currentPageIdx = 0;
+                renderShowcase();
+            }, 200);
+        }
+
+        // ============================================================
+        //  宣传演示模式（Tour）
+        // ============================================================
+        const tour = {
+            active: false,
+            paused: false,
+            idx: -1,
+            timer: null,
+            tick: null,
+            subTimers: [],
+            sceneStart: 0,
+            pauseElapsed: 0,
+            speed: 1,
+            pure: false,
+            snapshot: null,
+            focusSel: null,
+        };
+
+        const TOUR_SPEEDS = [1, 1.5, 2, 0.5];
+
+        // ---- Tour DOM refs ----
+        const tourBar = $('tour-bar');
+        const tourText = $('tour-text');
+        const tourBadge = $('tour-badge');
+        const tourProgress = $('tour-progress');
+        const tourSpot = $('tour-spotlight');
+        const tourIntro = $('tour-intro');
+        const tourIntroTitle = $('tour-intro-title');
+        const tourIntroSub = $('tour-intro-sub');
+        const tourPrevBtn = $('tour-prev');
+        const tourPlayBtn = $('tour-play');
+        const tourNextBtn = $('tour-next');
+        const tourSpeedBtn = $('tour-speed');
+        const tourPureBtn = $('tour-pure');
+        const tourExitBtn = $('tour-exit');
+        const tourStartBtn = $('tour-start');
+        const tourSpeedSelect = $('tour-speed-select');
+
+        // ---- 分镜剧本：动作与字幕同步 ----
+        const TOUR_SCENES = [
+            {
+                name: '开场', dur: 5, focus: null,
+                text: '作业管理系统 —— 让每一份作业，都被清晰看见',
+                run() { showTourIntro('作业管理系统', '让每一份作业 · 都被清晰看见'); }
+            },
+            {
+                name: '账号体系', dur: 6, focus: '.login-card',
+                text: '多账号体系，数据完全隔离，你的作业只有你能看到',
+                run() {
+                    hideTourIntro();
+                    loginUsername.value = '演示同学';
+                    loginPassword.value = 'demo123';
+                    loginError.textContent = '';
+                    loginView.classList.add('active');
+                }
+            },
+            {
+                name: '单栏展示', dur: 7, focus: '#showcase-list-wrap',
+                text: '展示页一目了然：科目色条、截止倒计时、备注与发布者清晰呈现',
+                run() {
+                    loginView.classList.remove('active');
+                    switchTab('showcase');
+                    forceTourLayout('single');
+                }
+            },
+            {
+                name: '自动轮播', dur: 6, focus: '#showcase-controls',
+                text: '自动轮播翻页，间隔随心调节，教室屏幕常驻展示',
+                run() {
+                    tourDelay(nextPage, 900);
+                    tourDelay(nextPage, 2800);
+                    tourDelay(() => changeInterval(1), 4300);
+                }
+            },
+            {
+                name: '双栏模式', dur: 7, focus: '#showcase-list-wrap',
+                text: '一键切换双栏高密度模式，浏览效率翻倍，布局偏好自动记忆',
+                run() { forceTourLayout('dual'); }
+            },
+            {
+                name: '全屏展示', dur: 6, focus: '#showcase-list-wrap',
+                text: '全屏展示模式，为课堂大屏而生',
+                run() { state.isFullscreen = true; updateFullscreenUI(); }
+            },
+            {
+                name: '添加作业', dur: 8, focus: '.modal-card',
+                text: '三秒添加作业：选科目、填内容、定截止，一步到位',
+                run() {
+                    state.isFullscreen = false;
+                    updateFullscreenUI();
+                    switchTab('edit');
+                    tourDelay(() => openModal(null), 600);
+                    tourDelay(() => { modalSubject.value = '数学'; }, 1600);
+                    tourType(modalContent, '完成课本 P12 练习 1~5 题，第 3、7 题选做', 2300);
+                    tourDelay(() => { modalNote.value = '明天课前提交'; }, 4800);
+                    tourDelay(() => { saveModal(); }, 6700);
+                }
+            },
+            {
+                name: '批量操作', dur: 7, focus: '#batch-toolbar-wrap',
+                text: '全选、删除、导出，批量操作一气呵成',
+                run() {
+                    closeModal();
+                    switchTab('edit');
+                    tourDelay(selectAll, 900);
+                    tourDelay(deselectAll, 5000);
+                }
+            },
+            {
+                name: '历史归档', dur: 6, focus: '#history-list',
+                text: '截止作业自动归档，按科目与日期筛选，有迹可循',
+                run() {
+                    historyFilterSubject.value = '数学';
+                    renderEdit();
+                    tourDelay(() => historyList.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+                }
+            },
+            {
+                name: '主题换装', dur: 8, focus: '#theme-picker',
+                text: '多款主题色自由切换，全界面联动焕新',
+                run() {
+                    switchTab('settings');
+                    tourDelay(() => { applyTheme(THEMES[1].color); renderSettings(); }, 1300);
+                    tourDelay(() => { applyTheme(THEMES[4].color); renderSettings(); }, 3300);
+                    tourDelay(() => { applyTheme(THEMES[8].color); renderSettings(); }, 5300);
+                }
+            },
+            {
+                name: '字号调节', dur: 5, focus: '#showcase-font-slider',
+                text: '展示字号独立调节，投影、手机都清晰',
+                run() {
+                    tourDelay(() => setShowcaseFontSize(22), 800);
+                    tourDelay(() => setShowcaseFontSize(26), 2400);
+                }
+            },
+            {
+                name: '公告栏', dur: 6, focus: '#announce-card',
+                text: '班级公告一键发布，重要通知不再错过',
+                run() { renderSettings(); }
+            },
+            {
+                name: '导入导出', dur: 6, focus: '#export-card',
+                text: '全量备份一键导出，合并导入数据无损',
+                run() {}
+            },
+            {
+                name: '结尾', dur: 7, focus: null,
+                text: '为班级而生的作业管理工具，即刻体验',
+                run() { showTourIntro('作业管理系统', '为班级而生 · 即刻体验'); }
+            },
+        ];
+
+        // ---- 引擎 ----
+        function tourSceneDurMs() {
+            return TOUR_SCENES[tour.idx].dur * 1000 / tour.speed;
+        }
+
+        function tourDelay(fn, ms) {
+            const t = setTimeout(() => { if (tour.active) fn(); }, ms / tour.speed);
+            tour.subTimers.push(t);
+            return t;
+        }
+
+        function tourType(el, text, startDelay) {
+            el.value = '';
+            let i = 0;
+            const step = () => {
+                if (!tour.active) return;
+                el.value = text.slice(0, i);
+                i++;
+                if (i <= text.length + 1) tourDelay(step, 75);
+            };
+            tourDelay(step, startDelay);
+        }
+
+        function clearTourTimers() {
+            clearTimeout(tour.timer);
+            clearInterval(tour.tick);
+            tour.subTimers.forEach(t => clearTimeout(t));
+            tour.subTimers = [];
+        }
+
+        function injectTourData() {
+            const now = new Date();
+            const assign = now.toISOString().slice(0, 10);
+            const subjects = ['语文', '数学', '英语', '物理', '化学', '生物', '地理', '历史', '政治'];
+            const contents = [
+                '背诵《静夜思》并抄写生字两遍',
+                '完成课本 P42 练习题 3~8',
+                '背诵 Unit 5 单词，准备听写',
+                '完成牛顿第一定律学案',
+                '配平化学方程式练习卷',
+                '绘制细胞结构图并标注',
+                '填写地图册 P15 流域图',
+                '整理洋务运动时间轴',
+                '完成《权利与义务》练习',
+            ];
+            subjects.forEach((s, i) => {
+                state.hwData.push({
+                    id: genId() + i * 7 + 1,
+                    subject: s,
+                    content: contents[i],
+                    note: i % 3 === 0 ? `请及时提交（${s}）` : '',
+                    assignDate: assign,
+                    deadline: new Date(Date.now() + (i + 2) * 4 * 3600000).toISOString(),
+                    finished: false,
+                    owner: state.currentUser,
+                });
+            });
+            // 历史示例（已截止）
+            ['数学', '语文', '英语'].forEach((s, i) => {
+                state.hwData.push({
+                    id: genId() + 200 + i,
+                    subject: s,
+                    content: `历史作业示例 ${i + 1}：已完成并归档`,
+                    note: '',
+                    assignDate: new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10),
+                    deadline: new Date(Date.now() - (i + 1) * 26 * 3600000).toISOString(),
+                    finished: true,
+                    owner: state.currentUser,
+                });
+            });
+            saveHomework();
+            state.announcement = '📢 本周五下午班会课，请各组长在周四前收齐各科作业并交到办公室。';
+            setAnnouncement(state.announcement);
+            renderAll();
+        }
+
+        function forceTourLayout(mode) {
+            state.preferredLayout = mode;
+            setShowcaseLayout(mode);
+            state.currentPageIdx = 0;
+            renderShowcase();
+        }
+
+        function startTour() {
+            if (tour.active) return;
+            tour.snapshot = {
+                hw: JSON.parse(JSON.stringify(getHomework())),
+                announcement: getAnnouncement(),
+                theme: getTheme(),
+                font: getShowcaseFontSize(),
+                carousel: getCarouselSettings(),
+                layout: getShowcaseLayout(),
+                page: state.currentPage,
+            };
+            tour.active = true;
+            tour.paused = false;
+            tour.idx = -1;
+            tour.pure = false;
+            tourBar.classList.remove('pure');
+            tour.speed = Number(tourSpeedSelect.value) || 1;
+            tourSpeedBtn.textContent = tour.speed + 'x';
+            stopAutoPlay();
+            closeModal();
+            closeConfirm();
+            injectTourData();
+            document.body.classList.add('touring');
+            tourBar.classList.add('active');
+            tourPlayBtn.textContent = '⏸';
+            switchTab('showcase');
+            showToast('🎬 宣传演示开始，按 Esc 可随时退出', 2200);
+            gotoScene(0);
+        }
+
+        function gotoScene(i) {
+            if (!tour.active) return;
+            if (i >= TOUR_SCENES.length) { endTour(); return; }
+            if (i < 0) i = 0;
+            clearTourTimers();
+            tour.idx = i;
+            const scene = TOUR_SCENES[i];
+            // 字幕与幕序（淡入切换）
+            tourText.classList.add('fade');
+            setTimeout(() => {
+                if (!tour.active) return;
+                tourText.textContent = scene.text;
+                tourBadge.textContent = `${i + 1} / ${TOUR_SCENES.length} · ${scene.name}`;
+                tourText.classList.remove('fade');
+            }, 200);
+            // 场景动作
+            try { scene.run && scene.run(); } catch (e) { console.warn('演示幕动作异常:', e); }
+            // 聚光灯（延迟二次定位，等待布局稳定）
+            applySpotlight(scene.focus);
+            tourDelay(() => applySpotlight(scene.focus), 650);
+            // 进度与自动推进
+            tour.sceneStart = Date.now();
+            if (tour.paused) tour.pauseElapsed = 0;
+            tourProgress.style.width = '0%';
+            clearInterval(tour.tick);
+            tour.tick = setInterval(updateTourProgress, 120);
+            if (!tour.paused) scheduleAdvance(tourSceneDurMs());
+        }
+
+        function scheduleAdvance(ms) {
+            clearTimeout(tour.timer);
+            tour.timer = setTimeout(() => gotoScene(tour.idx + 1), Math.max(0, ms));
+        }
+
+        function updateTourProgress() {
+            if (!tour.active || tour.idx < 0) return;
+            const elapsed = tour.paused ? tour.pauseElapsed : Date.now() - tour.sceneStart;
+            const pct = Math.min(100, elapsed / tourSceneDurMs() * 100);
+            tourProgress.style.width = pct + '%';
+        }
+
+        function pauseTour() {
+            if (!tour.active || tour.paused) return;
+            tour.paused = true;
+            tour.pauseElapsed = Date.now() - tour.sceneStart;
+            clearTimeout(tour.timer);
+            tourPlayBtn.textContent = '▶';
+        }
+
+        function resumeTour() {
+            if (!tour.active || !tour.paused) return;
+            tour.paused = false;
+            tour.sceneStart = Date.now() - tour.pauseElapsed;
+            tourPlayBtn.textContent = '⏸';
+            scheduleAdvance(tourSceneDurMs() - tour.pauseElapsed);
+        }
+
+        function toggleTourPause() {
+            if (tour.paused) resumeTour(); else pauseTour();
+        }
+
+        function setTourSpeed(s) {
+            if (!tour.active) return;
+            const elapsed = tour.paused ? tour.pauseElapsed : Date.now() - tour.sceneStart;
+            const oldDur = tourSceneDurMs();
+            const frac = oldDur > 0 ? Math.min(1, elapsed / oldDur) : 0;
+            tour.speed = s;
+            const newDur = tourSceneDurMs();
+            tour.sceneStart = Date.now() - frac * newDur;
+            tour.pauseElapsed = frac * newDur;
+            tourSpeedBtn.textContent = s + 'x';
+            if (tourSpeedSelect) tourSpeedSelect.value = String(s);
+            if (!tour.paused) scheduleAdvance(newDur - frac * newDur);
+        }
+
+        function cycleTourSpeed() {
+            const i = TOUR_SPEEDS.indexOf(tour.speed);
+            setTourSpeed(TOUR_SPEEDS[(i + 1) % TOUR_SPEEDS.length]);
+        }
+
+        function toggleTourPure() {
+            tour.pure = !tour.pure;
+            tourBar.classList.toggle('pure', tour.pure);
+        }
+
+        function endTour(silent) {
+            if (!tour.active) return;
+            clearTourTimers();
+            tour.active = false;
+            tour.paused = false;
+            document.body.classList.remove('touring');
+            tourBar.classList.remove('active');
+            tourBar.classList.remove('pure');
+            tour.pure = false;
+            hideSpotlight();
+            hideTourIntro();
+            loginView.classList.remove('active');
+            closeModal();
+            closeConfirm();
+            if (state.isFullscreen) {
+                state.isFullscreen = false;
+                app.classList.remove('fullscreen');
+                fsToggle.textContent = '▢';
+            }
+            // 还原快照：数据、主题、字号、轮播、布局
+            const s = tour.snapshot;
+            if (s) {
+                state.hwData = JSON.parse(JSON.stringify(s.hw));
+                setHomework(state.hwData);
+                state.announcement = s.announcement;
+                setAnnouncement(s.announcement);
+                state.carouselInterval = s.carousel.interval || 5;
+                setCarouselSettings(s.carousel);
+                setShowcaseFontSize(s.font);
+                state.preferredLayout = s.layout;
+                setShowcaseLayout(s.layout);
+                applyTheme(s.theme);
+                updateIntervalLabel();
+            }
+            tour.snapshot = null;
+            renderAll();
+            switchTab(s && s.page ? s.page : 'showcase');
+            state.autoPlay = true;
+            if (state.currentPage === 'showcase') startAutoPlay();
+            if (!silent) showToast('✨ 演示结束，所有数据已自动还原', 2600);
+        }
+
+        // ---- 聚光灯 ----
+        function applySpotlight(sel) {
+            tour.focusSel = sel || null;
+            if (!tour.active || !sel) { hideSpotlight(); return; }
+            const el = document.querySelector(sel);
+            if (!el) { hideSpotlight(); return; }
+            const r = el.getBoundingClientRect();
+            if (r.width < 4 || r.height < 4) { hideSpotlight(); return; }
+            const pad = 6;
+            tourSpot.style.left = Math.max(4, r.left - pad) + 'px';
+            tourSpot.style.top = Math.max(4, r.top - pad) + 'px';
+            tourSpot.style.width = (r.width + pad * 2) + 'px';
+            tourSpot.style.height = (r.height + pad * 2) + 'px';
+            tourSpot.classList.add('on');
+        }
+
+        function hideSpotlight() {
+            tourSpot.classList.remove('on');
+        }
+
+        // ---- 品牌幕 ----
+        function showTourIntro(title, sub) {
+            tourIntroTitle.textContent = title;
+            tourIntroSub.textContent = sub;
+            tourIntro.classList.add('active');
+        }
+
+        function hideTourIntro() {
+            tourIntro.classList.remove('active');
+        }
+
+        // ---- Tour 事件绑定 ----
+        tourStartBtn.addEventListener('click', startTour);
+        tourPrevBtn.addEventListener('click', () => gotoScene(tour.idx - 1));
+        tourNextBtn.addEventListener('click', () => gotoScene(tour.idx + 1));
+        tourPlayBtn.addEventListener('click', toggleTourPause);
+        tourSpeedBtn.addEventListener('click', cycleTourSpeed);
+        tourPureBtn.addEventListener('click', toggleTourPure);
+        tourExitBtn.addEventListener('click', () => endTour());
+        tourSpeedSelect.addEventListener('change', () => {
+            if (tour.active) setTourSpeed(Number(tourSpeedSelect.value) || 1);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!tour.active) return;
+            const tag = e.target.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+                if (e.key === 'Escape') { e.preventDefault(); endTour(); }
+                return;
+            }
+            if (e.key === ' ') { e.preventDefault(); toggleTourPause(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); gotoScene(tour.idx + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); gotoScene(tour.idx - 1); }
+            else if (e.key === 'Escape') { e.preventDefault(); endTour(); }
+            else if (e.key === 'h' || e.key === 'H') { e.preventDefault(); toggleTourPure(); }
+        });
 
         // ============================================================
         //  FULLSCREEN
@@ -2875,8 +3714,10 @@
         fsToggle.addEventListener('click', toggleFullscreen);
         scIntervalDec.addEventListener('click', () => changeInterval(-1));
         scIntervalInc.addEventListener('click', () => changeInterval(1));
+        scLayout.addEventListener('click', toggleLayout);
 
         document.addEventListener('keydown', (e) => {
+            if (tour.active) return; // 演示模式下由 Tour 快捷键接管
             if (state.currentPage !== 'showcase') return;
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
             if (e.key === 'ArrowLeft') { e.preventDefault();
@@ -3360,6 +4201,7 @@
                 if (state.currentPage === 'showcase') {
                     renderShowcase();
                 }
+                if (tour.active) applySpotlight(tour.focusSel);
                 resizeTimer = null;
             });
         }
@@ -3450,6 +4292,8 @@
         console.log('✅ 粒子动画时长可自定义');
         console.log('✅ 所有卡片悬浮效果已优化');
         console.log('✅ 展示页字号可独立调节');
+        console.log('✅ 展示页双栏展示模式已启用（布局偏好自动记忆，小屏自动回退单栏）');
+        console.log('🎬 宣传演示模式已启用（设置页启动，空格暂停 / ←→切幕 / H纯净模式 / Esc退出）');
         console.log('✅ 账号数据完全隔离（只能看到自己的作业）');
         console.log('✅ 开发者模式可查看所有用户的作业统计');
 
